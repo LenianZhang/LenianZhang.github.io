@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Personal website of Lenian Zhang, computer science student at XJTLU Entrepreneur College (Taicang). Projects in networking, distributed computing and machine learning." />
+<meta name="author" content="Lenian Zhang" />
+<meta name="theme-color" content="#0b1220" />
+<title>Lenian Zhang — Networking &amp; Distributed Computing</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-mark" aria-hidden="true">LZ</span>
+      <span class="brand-text">Lenian Zhang</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#network">Network</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" type="button"
+            aria-label="Switch colour theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="netCanvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow">CSI205TC · Networking and Distributed Computing</p>
+      <h1 id="hero-title">Lenian Zhang</h1>
+      <p class="tagline">
+        Computer science student at XJTLU Entrepreneur College (Taicang) —
+        building things that move data across networks and turn it into models.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">See the projects</a>
+        <a class="button ghost" href="https://github.com/LenianZhang" rel="noopener">GitHub profile</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>Focus</dt><dd>Networks · Distributed systems</dd></div>
+        <div><dt>Toolbox</dt><dd>Python · Java · Spark · Hadoop</dd></div>
+        <div><dt>Based in</dt><dd>Taicang / Suzhou, China</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="section" aria-labelledby="about-title">
+    <h2 id="about-title"><span class="section-index">01</span> About</h2>
+    <div class="two-col">
+      <p>
+        I am an undergraduate at the Academy of Artificial Intelligence and
+        Advanced Technology, Xi'an Jiaotong-Liverpool University. My coursework
+        this semester has been about the layer underneath the applications we
+        use every day: how TCP and UDP actually behave on a lossy path, what a
+        MapReduce shuffle costs, and why Spark keeps a lineage graph instead of
+        writing every intermediate result to disk.
+      </p>
+      <p>
+        I like work where the measurement matters as much as the code — building
+        the streaming client, capturing the packets, and then explaining the
+        numbers. This site itself is part of that: it is a static page served by
+        GitHub Pages, so every visit exercises DNS, TCP, TLS and HTTP, and you
+        can watch all four in the browser's developer tools.
+      </p>
+    </div>
+    <ul class="facts">
+      <li><strong>Degree</strong> BEng, Computer Science (XJTLU)</li>
+      <li><strong>Year</strong> 2024 — present</li>
+      <li><strong>Interests</strong> Protocol design, performance analysis, applied ML</li>
+      <li><strong>Currently</strong> CSI205TC coursework: sockets, MapReduce, Spark MLlib</li>
+    </ul>
+  </section>
+
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <h2 id="skills-title"><span class="section-index">02</span> Skills</h2>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3>Networking</h3>
+        <ul>
+          <li>BSD sockets (TCP / UDP), framing, flow control</li>
+          <li>Wireshark / tcpdump capture analysis</li>
+          <li>DNS, HTTP/1.1, HTTP/2, TLS handshakes</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Distributed computing</h3>
+        <ul>
+          <li>MapReduce model, shuffle and partitioners</li>
+          <li>Hadoop Streaming and Java MapReduce</li>
+          <li>Spark RDD / DataFrame APIs, lazy evaluation</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Machine learning</h3>
+        <ul>
+          <li>Spark MLlib pipelines and cross-validation</li>
+          <li>Text features: TF-IDF, tokenisation, stop words</li>
+          <li>Evaluation: ROC-AUC, PR curves, threshold choice</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Engineering</h3>
+        <ul>
+          <li>Python, Java, SQL, JavaScript</li>
+          <li>Git, Linux shell, reproducible experiments</li>
+          <li>Matplotlib analysis and technical writing</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="section" aria-labelledby="projects-title">
+    <h2 id="projects-title"><span class="section-index">03</span> Projects</h2>
+    <div class="project-grid">
+      <article class="project-card">
+        <header>
+          <h3>Video streaming over TCP and UDP</h3>
+          <p class="meta">Python · sockets · packet capture</p>
+        </header>
+        <p>
+          MJPEG frame server and client for both transports, with a
+          user-space delay/loss/bandwidth emulator standing in for a WAN link.
+          The TCP version never loses a frame but pays for retransmission in
+          latency; the UDP version arrives quickly, drops frames, and recovers
+          them with a NACK/ARQ layer.
+        </p>
+        <p class="tags"><span>TCP</span><span>UDP</span><span>ARQ</span><span>pcap</span></p>
+      </article>
+      <article class="project-card">
+        <header>
+          <h3>A MapReduce engine in plain Python</h3>
+          <p class="meta">Python · multiprocessing</p>
+        </header>
+        <p>
+          Splits, map tasks, combiners, a hash partitioner, a sort-based shuffle
+          and reduce tasks — the whole model without Hadoop or Spark, so the
+          mechanics are visible. Verified word-for-word against a single-process
+          counter on a 26 MB book corpus.
+        </p>
+        <p class="tags"><span>MapReduce</span><span>Shuffle</span><span>Combiner</span></p>
+      </article>
+      <article class="project-card">
+        <header>
+          <h3>Hadoop vs Spark vs Python word count</h3>
+          <p class="meta">Hadoop 3.4 · Spark 3.5 · Java</p>
+        </header>
+        <p>
+          The same job on the same corpus in three engines, timed end to end.
+          For a 27 MB input the Python engine wins because the JVM start-up
+          dominates; as the input grows, Spark's in-memory shuffle pulls ahead.
+        </p>
+        <p class="tags"><span>Hadoop</span><span>Spark</span><span>Benchmarking</span></p>
+      </article>
+      <article class="project-card">
+        <header>
+          <h3>SMS spam classifier with Spark MLlib</h3>
+          <p class="meta">PySpark MLlib · 5,574 messages</p>
+        </header>
+        <p>
+          TF-IDF plus hand-built style features, three classifiers, three-fold
+          cross-validated tuning and a threshold chosen on a validation split so
+          the reported test scores are honest. Logistic regression reaches the
+          best F1 with an ROC-AUC close to 0.99.
+        </p>
+        <p class="tags"><span>MLlib</span><span>TF-IDF</span><span>ROC</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="network" class="section" aria-labelledby="network-title">
+    <h2 id="network-title"><span class="section-index">04</span> Network lab</h2>
+    <p class="section-intro">
+      This page is a static site hosted on GitHub Pages. The panel below reports
+      what the browser can see about its own connection — useful when you want
+      to connect what the page shows to what the developer tools show.
+    </p>
+    <div class="lab-grid">
+      <div class="lab-card">
+        <h3>Connection</h3>
+        <dl class="kv">
+          <div><dt>Status</dt><dd id="netStatus">checking…</dd></div>
+          <div><dt>Effective type</dt><dd id="netType">—</dd></div>
+          <div><dt>Downlink estimate</dt><dd id="netDownlink">—</dd></div>
+          <div><dt>Round-trip estimate</dt><dd id="netRtt">—</dd></div>
+        </dl>
+      </div>
+      <div class="lab-card">
+        <h3>This page load</h3>
+        <dl class="kv">
+          <div><dt>Protocol</dt><dd id="pageProtocol">—</dd></div>
+          <div><dt>Host</dt><dd id="pageHost">—</dd></div>
+          <div><dt>DOM ready</dt><dd id="pageDomReady">—</dd></div>
+          <div><dt>Resources fetched</dt><dd id="pageResources">—</dd></div>
+        </dl>
+      </div>
+      <div class="lab-card">
+        <h3>Your public address</h3>
+        <dl class="kv">
+          <div><dt>IPv4 / IPv6</dt><dd id="publicIp">looking up…</dd></div>
+          <div><dt>Resolver</dt><dd id="publicDns">—</dd></div>
+          <div><dt>Lookup time</dt><dd id="lookupTime">—</dd></div>
+        </dl>
+        <p class="hint">
+          The lookup is one HTTPS request to <code>api.ipify.org</code>, which is
+          visible as its own DNS, TCP and TLS entry in the network panel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title"><span class="section-index">05</span> Contact</h2>
+    <p class="section-intro">
+      The quickest way to reach me is GitHub. I am also happy to talk about
+      packet captures, shuffle tuning or anything in between.
+    </p>
+    <ul class="contact-list">
+      <li>
+        <span class="label">GitHub</span>
+        <a href="https://github.com/LenianZhang" rel="noopener">github.com/LenianZhang</a>
+      </li>
+      <li>
+        <span class="label">This site</span>
+        <a href="https://lenianzhang.github.io" rel="noopener">lenianzhang.github.io</a>
+      </li>
+      <li>
+        <span class="label">Institution</span>
+        <span>Xi'an Jiaotong-Liverpool University, Taicang, Jiangsu</span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year">2026</span> Lenian Zhang · Built as part of CSI205TC coursework.</p>
+  <p class="footer-meta">Static page · GitHub Pages · No trackers, no cookies.</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
