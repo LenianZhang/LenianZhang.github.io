@@ -192,7 +192,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // in the browser's network panel so the DNS/TCP/TLS/HTTP phases can be read
   // from the timing tab.
   const started = performance.now();
-  fetch("https://api.ipify.org?format=json", { cache: "no-store" })
+  const IP_ENDPOINT = "https://api64.ipify.org?format=json";
+  fetch(IP_ENDPOINT, { cache: "no-store" })
     .then((response) => response.json())
     .then((data) => {
       $("publicIp").textContent = data.ip || "unavailable";
@@ -203,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
       $("lookupTime").textContent = "—";
     })
     .finally(() => {
-      const entry = performance.getEntriesByName("https://api.ipify.org?format=json").pop();
+      const entry = performance.getEntriesByName(IP_ENDPOINT).pop();
       if (entry && entry.domainLookupEnd > entry.domainLookupStart) {
         $("publicDns").textContent =
           `${Math.round(entry.domainLookupEnd - entry.domainLookupStart)} ms`;
